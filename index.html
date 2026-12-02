@@ -1188,16 +1188,6 @@
         </div>
     </div>
 
-    <section class="featured-section" aria-label="Каталог GTA RP">
-        <div class="featured-copy">
-            <div class="eyebrow"><span class="live-dot"></span> GTA RP MOD HUB</div>
-            <h2>Настрой игру <span>под себя</span></h2>
-            <p>Редуксы, звуки, GUNPAC и карты — подборка модификаций для комфортной игры в GTA 5 RP.</p>
-            <div class="game-tags"><span>GTA 5 RP</span><span>Majestic RP</span><span>Russia Online</span></div>
-        </div>
-        <div class="featured-mark" aria-hidden="true"><span>IL</span><i></i><b></b></div>
-    </section>
-
     <div class="family-section">
         <div class="family-header" id="familyHeader">
             <div>
@@ -1876,7 +1866,6 @@
         renderTop();
         updateTotalModsCount();
         renderUpdates();
-        renderUpdates();
     }, 300);
 
     document.addEventListener('click', (e) => {
@@ -1887,58 +1876,6 @@
         }
     });
 
-    // Sound and language controls were part of the live site and stay available in the refreshed header.
-    const soundToggle = document.getElementById('soundToggle');
-    let soundEnabled = true;
-    if (soundToggle) soundToggle.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundToggle.innerHTML = soundEnabled ? '🔊 <span>Звук вкл</span>' : '🔇 <span>Звук выкл</span>';
-        showToast(soundEnabled ? '🔊 Звук включён' : '🔇 Звук выключен', 1000);
-    });
-
-
-    let english = false;
-    if (languageToggle) languageToggle.addEventListener('click', () => {
-
-
-
-
-    });
-
-
-
-
-    const languageToggle = document.getElementById('langToggle');
-    let english = false;
-    if (languageToggle) languageToggle.addEventListener('click', () => {
-        english = !english;
-        languageToggle.innerHTML = english ? '🌐 EN' : '🌐 RU';
-        document.documentElement.lang = english ? 'en' : 'ru';
-        showToast(english ? 'Language: English' : 'Язык: русский', 1000);
-    });
-    const updatesHeader = document.getElementById('updatesHeader');
-    const updatesSection = document.getElementById('updatesSection');
-    if (updatesHeader && updatesSection) updatesHeader.addEventListener('click', () => {
-        const open = updatesSection.classList.toggle('open');
-        updatesHeader.setAttribute('aria-expanded', String(open));
-    });
-
-    const soundToggle = document.getElementById('soundToggle');
-    let soundEnabled = true;
-    if (soundToggle) soundToggle.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundToggle.innerHTML = soundEnabled ? '🔊 <span>Звук вкл</span>' : '🔇 <span>Звук выкл</span>';
-        showToast(soundEnabled ? '🔊 Звук включён' : '🔇 Звук выключен', 1000);
-    });
-
-    const languageToggle = document.getElementById('langToggle');
-    let english = false;
-    if (languageToggle) languageToggle.addEventListener('click', () => {
-        english = !english;
-        languageToggle.innerHTML = english ? '🌐 EN' : '🌐 RU';
-        document.documentElement.lang = english ? 'en' : 'ru';
-        showToast(english ? 'Language: English' : 'Язык: русский', 1000);
-    });
 </script>
 </body>
 </html>
