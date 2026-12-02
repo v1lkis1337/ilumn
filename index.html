@@ -1100,10 +1100,11 @@
         .featured-mark b { width: 210px; height: 210px; border-color: rgba(170,150,255,.08); }
         [aria-busy="true"] { position: relative; }
         [aria-busy="true"] > .skeleton { height: 74px; }
+        [aria-busy="true"] .skeleton { animation: none !important; }
         [aria-busy="true"] > .skeleton:nth-child(n+2) { display: none; }
         .skeleton::after { pointer-events: none; }
         .skeleton { opacity: .48; }
-        .glass-item { opacity: 1; }
+        [aria-busy="false"] .glass-item { opacity: 1; animation: none !important; }
         [aria-busy="true"] > *:not(.skeleton) { display: none; }
         
         [aria-busy="true"] { position: relative; }
@@ -1493,7 +1494,6 @@
             return;
         }
         
-        container.removeAttribute('aria-busy');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1515,6 +1515,7 @@
             </li>
         `).join('');
         
+        container.setAttribute('aria-busy', 'false');
         attachEvents();
     }
 
@@ -1529,7 +1530,7 @@
         if (currentSort === 'popular') filtered.sort((a, b) => b.downloads - a.downloads);
         else filtered.sort((a, b) => a.name.localeCompare(b.name));
         if (currentFilter !== 'all' && currentFilter !== 'individual') filtered = [];
-        container.removeAttribute('aria-busy');
+        container.setAttribute('aria-busy', 'false');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1546,6 +1547,7 @@
                 <div class="item-expand"><div class="expand-content"><div class="expand-desc">${item.desc}</div></div></div>
             </li>
         `).join('');
+        container.setAttribute('aria-busy', 'false');
         attachEvents();
     }
 
@@ -1575,7 +1577,7 @@
             return;
         }
         
-        container.removeAttribute('aria-busy');
+        container.setAttribute('aria-busy', 'false');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1626,7 +1628,7 @@
             return;
         }
         
-        container.removeAttribute('aria-busy');
+        container.setAttribute('aria-busy', 'false');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1678,6 +1680,7 @@
             `;
         }).join('');
         
+        container.setAttribute('aria-busy', 'false');
         document.querySelectorAll('.top-review-btn.active-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -1729,7 +1732,6 @@
             return;
         }
         
-        container.removeAttribute('aria-busy');
         container.innerHTML = filtered.map(brand => `
             <div class="family-brand-item" id="mod-${brand.current.id}">
                 <div class="brand-main-row">
@@ -1768,6 +1770,7 @@
             </div>
         `).join('');
         
+        container.setAttribute('aria-busy', 'false');
         attachFamilyEvents();
     }
 
