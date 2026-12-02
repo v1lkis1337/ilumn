@@ -2,15 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ilumn — модификации для GTA 5 RP</title>
-
-    <meta name="theme-color" content="#0a0c11">
-    <meta name="description" content="Каталог модификаций для GTA 5 RP: редуксы, звуки, GUNPAC, TIME/MAP и сборки игровых семей.">
-    <meta property="og:title" content="ilumn — модификации для GTA 5 RP">
-    <meta property="og:description" content="Подборка редуксов, звуков и игровых модификаций в одном месте.">
-    <meta property="og:type" content="website">
-    <meta name="color-scheme" content="dark light">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ilumn | Family Redux + Versions</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -894,262 +887,22 @@
         @media (prefers-reduced-motion: reduce) {
             * { animation: none !important; transition: none !important; }
         }
-
-        /* ilumn refresh — refined graphite UI with responsive catalog cards */
-        :root {
-            color-scheme: dark;
-            --bg: #080a0e;
-            --bg-gradient: radial-gradient(ellipse at 50% -18%, rgba(119, 96, 255, .16), transparent 50%), #080a0e;
-            --glass-bg: rgba(17, 20, 28, .9);
-            --glass-border: rgba(163, 173, 194, .13);
-            --glass-border-hover: rgba(178, 157, 255, .5);
-            --text-primary: #f2f3f7;
-            --text-secondary: #a4a9b6;
-            --text-muted: #777e8d;
-            --accent: #a58bff;
-            --accent-glow: rgba(165, 139, 255, .1);
-            --backdrop-blur: blur(18px);
-            --toast-bg: rgba(18, 20, 27, .96);
-            --neon-glow: none;
-            --neon-border: 0 0 0 1px rgba(163, 173, 194, .12);
-            --neon-hover: 0 0 0 1px rgba(165, 139, 255, .4), 0 14px 36px rgba(0, 0, 0, .24);
-            --btn-review: rgba(105, 154, 255, .12);
-            --btn-review-hover: rgba(105, 154, 255, .22);
-            --btn-download: rgba(81, 201, 145, .12);
-            --btn-download-hover: rgba(81, 201, 145, .22);
-            --btn-inactive: rgba(132, 141, 160, .08);
-            --btn-inactive-color: #727a89;
-            --btn-copy: rgba(165, 139, 255, .12);
-            --btn-copy-hover: rgba(165, 139, 255, .24);
-        }
-        [data-theme="light"] {
-            color-scheme: light;
-            --bg: #f4f5f8;
-            --bg-gradient: radial-gradient(ellipse at 50% -18%, rgba(119, 96, 255, .10), transparent 50%), #f4f5f8;
-            --glass-bg: rgba(255, 255, 255, .94);
-            --glass-border: rgba(24, 31, 45, .11);
-            --glass-border-hover: rgba(111, 84, 214, .42);
-            --text-primary: #171a22;
-            --text-secondary: #545c6b;
-            --text-muted: #788091;
-            --accent: #6d55d9;
-            --accent-glow: rgba(109, 85, 217, .08);
-            --toast-bg: rgba(255, 255, 255, .97);
-            --neon-glow: none;
-            --neon-border: 0 0 0 1px rgba(24, 31, 45, .1);
-            --neon-hover: 0 0 0 1px rgba(109, 85, 217, .32), 0 14px 36px rgba(40, 45, 70, .12);
-            --btn-review: rgba(59, 130, 246, .10);
-            --btn-review-hover: rgba(59, 130, 246, .2);
-            --btn-download: rgba(34, 197, 94, .10);
-            --btn-download-hover: rgba(34, 197, 94, .2);
-            --btn-inactive: rgba(100, 100, 120, .08);
-            --btn-inactive-color: #858b99;
-            --btn-copy: rgba(124, 86, 220, .10);
-            --btn-copy-hover: rgba(124, 86, 220, .2);
-        }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-        body {
-            background: var(--bg);
-            background-image: var(--bg-gradient);
-            background-attachment: fixed;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            letter-spacing: -.01em;
-            -webkit-font-smoothing: antialiased;
-        }
-        button, input { font: inherit; }
-        button { -webkit-tap-highlight-color: transparent; }
-        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-        .container { max-width: 1440px; width: min(100% - 48px, 1440px); padding: 28px 0 36px; }
-        .header {
-            position: relative; gap: 16px; margin-bottom: 30px; padding: 8px 0 22px;
-            border-bottom: 1px solid var(--glass-border);
-        }
-        .logo h1 { font-size: 1.65rem; font-weight: 750; letter-spacing: -.07em; text-shadow: none; }
-        .header-stats, .theme-toggle, .filter-btn, .sort-btn, .global-search input, .search-box input, .family-header, .family-inner, .glass-item, .family-brand-item {
-            background: var(--glass-bg); border: 1px solid var(--glass-border); backdrop-filter: var(--backdrop-blur);
-        }
-        .header-stats { padding: 9px 13px; font-size: .75rem; border-radius: 999px; }
-        .header-controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-        .header-control {
-            min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 0 13px; border: 1px solid var(--glass-border); border-radius: 999px;
-            background: var(--glass-bg); color: var(--text-secondary); cursor: pointer; transition: .2s ease;
-        }
-        .header-control:hover, .theme-toggle:hover { border-color: var(--glass-border-hover); color: var(--text-primary); transform: translateY(-1px); }
-        .theme-toggle { width: 40px; height: 40px; border-radius: 50%; }
-        .updates-section { margin: -4px 0 22px; border: 1px solid var(--glass-border); border-radius: 18px; background: rgba(15, 17, 23, .62); overflow: hidden; }
-        [data-theme="light"] .updates-section { background: rgba(255,255,255,.62); }
-        .updates-header { width: 100%; min-height: 48px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; border: 0; background: transparent; color: var(--text-secondary); font-size: .73rem; cursor: pointer; }
-        .updates-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 7px; padding: 0 12px 12px; }
-        .update-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .72rem; color: var(--text-secondary); }
-        .update-item time { color: var(--text-muted); font-size: .66rem; white-space: nowrap; }
-        .updates-list > * { border: 1px solid var(--glass-border); border-radius: 12px; padding: 10px 12px; background: var(--glass-bg); }
-        .updates-list > *:hover { border-color: var(--glass-border-hover); }
-        .search-section { margin-bottom: 28px; }
-        .global-search { gap: 10px; margin-bottom: 12px; }
-        .global-search input, .search-box input { min-height: 48px; padding: 0 17px; border-radius: 14px; background: var(--glass-bg); color: var(--text-primary); font-size: .9rem; }
-        .global-search input:focus, .search-box input:focus { border-color: var(--glass-border-hover); box-shadow: 0 0 0 3px var(--accent-glow); }
-        .sort-buttons { gap: 7px; }
-        .sort-btn, .filter-btn { min-height: 40px; padding: 0 14px; border-radius: 12px; font-size: .78rem; color: var(--text-secondary); }
-        .sort-btn.active, .filter-btn.active { color: var(--text-primary); border-color: rgba(165, 139, 255, .46); background: var(--accent-glow); }
-        .filter-buttons { gap: 8px; }
-        .main-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; justify-content: initial; margin-bottom: 30px; align-items: start; }
-        .category { min-width: 0; max-width: none; padding: 17px; border: 1px solid var(--glass-border); border-radius: 18px; background: rgba(14, 17, 23, .48); }
-        [data-theme="light"] .category { background: rgba(255,255,255,.5); }
-        .category-title { min-height: 24px; gap: 8px; font-size: .87rem; letter-spacing: .01em; }
-        .category-title svg { width: 17px; height: 17px; color: var(--accent); }
-        .category-sub { min-height: 24px; margin: 3px 0 15px; font-size: .62rem; letter-spacing: .1em; }
-        .item-list { gap: 9px; }
-        .glass-item, .family-brand-item { border-radius: 14px; backdrop-filter: none; }
-        .glass-item:hover, .family-brand-item:hover { transform: translateY(-2px); }
-        .item-main-row, .brand-main-row { min-height: 82px; gap: 12px; padding: 13px; }
-        .item-main-row::after, .brand-main-row::after { font-size: .62rem; }
-        .item-buttons, .brand-buttons { min-width: 68px; gap: 5px; }
-        .btn-review, .btn-download, .btn-copy { min-height: 23px; padding: 3px 7px; border-radius: 8px; font-size: .62rem; }
-        .item-info, .brand-info, .version-info { text-align: left; min-width: 0; }
-        .item-name, .brand-name { font-size: .82rem; line-height: 1.3; overflow-wrap: anywhere; }
-        .item-date, .brand-date, .version-date, .top-date { margin-top: 5px; font-size: .67rem; }
-        .expand-content, .versions-inner { padding: 0 13px 13px; }
-        .expand-desc { margin: 11px 0 4px; font-size: .76rem; line-height: 1.55; }
-        .family-section { margin: 20px 0 30px; }
-        .family-header { min-height: 76px; padding: 17px 20px; border-radius: 18px; }
-        .family-header:hover { box-shadow: var(--neon-hover); transform: translateY(-1px); }
-        .family-header h3 { font-size: 1rem; font-weight: 650; }
-        .family-header span { display: inline-block; margin-top: 4px; font-size: .74rem; }
-        .family-content.open { margin-top: 12px; }
-        .family-inner { padding: 20px; border-radius: 18px; }
-        .search-box { margin-bottom: 20px; }
-        .section-label { margin: 24px 0 13px; padding-bottom: 10px; color: var(--text-secondary); font-size: .68rem; letter-spacing: .12em; }
-        .top-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
-        .top-item { min-width: 0; padding: 11px 13px; border: 1px solid var(--glass-border); border-left: 2px solid var(--accent); border-radius: 13px; background: var(--glass-bg); }
-        .top-item:hover { transform: translateY(-2px); }
-        .top-buttons { min-width: 42px; gap: 4px; }
-        .top-review-btn, .top-download-btn, .top-copy-btn { min-height: 22px; border-radius: 7px; font-size: .62rem; }
-        .top-rank { min-width: 25px; }
-        .top-info { min-width: 0; text-align: left; }
-        .top-name { font-size: .8rem; overflow-wrap: anywhere; }
-        .brands-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
-        .family-brand-item { margin-bottom: 0; }
-        .version-item { padding: 9px 10px; border: 1px solid var(--glass-border); background: var(--accent-glow); }
-        .version-name { font-size: .75rem; }
-        .versions-label { margin: 12px 0 4px; font-size: .64rem; letter-spacing: .08em; }
-        .footer { margin-top: 32px; padding-top: 23px; }
-        .discord-text { font-size: .85rem; }
-        .discord-nick { padding: 7px 15px; border-radius: 10px; font-size: .82rem; }
-        .info-text { max-width: 440px; font-size: .72rem; line-height: 1.6; }
-        .toast { max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; font-size: .82rem; }
-        .no-results { grid-column: 1 / -1; }
-        @media (max-width: 1100px) {
-            .main-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-            .brands-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
-        }
-        @media (max-width: 720px) {
-            .container { width: min(100% - 28px, 560px); padding: 18px 0 28px; }
-            .header { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; }
-            .logo { grid-column: 1; grid-row: 1; }
-            .logo h1 { font-size: 1.5rem; }
-            .header-stats { grid-column: 1; grid-row: 2; justify-self: start; }
-            .header-controls { grid-column: 2; grid-row: 1 / span 2; gap: 6px; }
-            .header-control { min-height: 38px; padding: 0 10px; font-size: .75rem; }
-            .theme-toggle { width: 38px; height: 38px; }
-            .updates-section { margin-bottom: 18px; }
-            .updates-list { grid-template-columns: 1fr 1fr; }
-            .global-search { display: grid; grid-template-columns: 1fr; }
-            .global-search input { width: 100%; }
-            .sort-buttons { margin: 0; }
-            .sort-buttons .sort-btn { flex: 1; }
-            .filter-buttons { flex-wrap: nowrap; overflow-x: auto; padding: 1px 2px 6px; scrollbar-width: none; }
-            .filter-buttons::-webkit-scrollbar { display: none; }
-            .filter-btn { flex: 0 0 auto; min-height: 38px; padding: 0 12px; }
-            .main-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
-            .category { padding: 15px; }
-            .category-title { font-size: .86rem; }
-            .item-main-row, .brand-main-row { min-height: 76px; }
-            .family-header { padding: 15px 16px; }
-            .family-inner { padding: 14px; }
-            .top-items, .brands-list { grid-template-columns: 1fr; }
-            .top-item { padding: 10px 12px; }
-        }
-        @media (max-width: 380px) {
-            .container { width: calc(100% - 20px); }
-            .header-control { padding: 0 8px; }
-            .header-control span { display: none; }
-            .updates-list { grid-template-columns: 1fr; }
-            .category { padding: 12px; }
-            .item-main-row, .brand-main-row { padding: 10px; gap: 9px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-        }
-
-        .featured-section { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 220px; margin: 0 0 22px; padding: 32px 38px; overflow: hidden; border: 1px solid var(--glass-border); border-radius: 22px; background: linear-gradient(115deg, rgba(20,22,32,.98), rgba(31,25,48,.84)); }
-        [data-theme="light"] .featured-section { background: linear-gradient(115deg, #fff, #efedfb); }
-        .featured-copy { position: relative; z-index: 1; max-width: 650px; }
-        .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: .68rem; font-weight: 700; letter-spacing: .16em; }
-        .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #8d78f5; box-shadow: 0 0 12px rgba(141,120,245,.75); }
-        .featured-copy h2 { margin: 13px 0 8px; font-size: clamp(1.7rem, 3.5vw, 2.45rem); line-height: 1.08; letter-spacing: -.055em; }
-        .featured-copy h2 span { color: #aa96ff; }
-        .featured-copy p { max-width: 570px; color: var(--text-secondary); font-size: .9rem; line-height: 1.6; }
-        .game-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
-        .game-tags span { padding: 7px 10px; border: 1px solid var(--glass-border); border-radius: 9px; color: var(--text-secondary); font-size: .69rem; }
-        .featured-mark { position: relative; width: 150px; height: 150px; margin-right: 35px; display: grid; place-items: center; border: 1px solid rgba(170,150,255,.25); border-radius: 38px; transform: rotate(-12deg); background: linear-gradient(145deg, rgba(170,150,255,.13), rgba(170,150,255,.02)); }
-        .featured-mark span { color: rgba(215,205,255,.9); font-size: 4.2rem; font-weight: 800; letter-spacing: -.12em; transform: rotate(12deg) translateX(-4px); }
-        .featured-mark i, .featured-mark b { position: absolute; width: 180px; height: 180px; border: 1px solid rgba(170,150,255,.14); border-radius: 46px; }
-        .featured-mark b { width: 210px; height: 210px; border-color: rgba(170,150,255,.08); }
-        [aria-busy="true"] { position: relative; }
-        [aria-busy="true"] > .skeleton { height: 74px; }
-        [aria-busy="true"] .skeleton { animation: none !important; }
-        [aria-busy="true"] > .skeleton:nth-child(n+2) { display: none; }
-        .skeleton::after { pointer-events: none; }
-        .skeleton { opacity: .48; }
-        [aria-busy="false"] .glass-item { opacity: 1; animation: none !important; }
-        [aria-busy="true"] > *:not(.skeleton) { display: none; }
-        
-        [aria-busy="true"] { position: relative; }
-        [aria-busy="true"] > .skeleton { min-height: 76px; max-height: 76px; }
-        [aria-busy="true"] > .skeleton:nth-child(n+2) { display: none; }
-        .skeleton { opacity: .24; }
-        .skeleton::after { pointer-events: none; }
-        .updates-section { display: block; }
-        .updates-section.open { display: block; }
-
-        @media (max-width: 720px) { .featured-section { min-height: 190px; padding: 25px 22px; border-radius: 18px; } .featured-mark { position: absolute; right: -52px; width: 135px; height: 135px; margin: 0; opacity: .45; } .featured-mark i { width: 160px; height: 160px; } .featured-mark b { width: 190px; height: 190px; } .featured-copy { max-width: 92%; } .featured-copy p { max-width: 420px; font-size: .82rem; } }
-        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
     </style>
 </head>
 <body data-theme="dark">
 <div class="container">
     <div class="header">
-        <div class="logo"><h1>ilumn</h1></div>
-        <div class="header-stats" id="totalModsCount">📦 всего модов: 0</div>
-        <div class="header-controls">
-            <button class="header-control" id="soundToggle" type="button" aria-label="Переключить звук">🔊 <span>Звук вкл</span></button>
-            <button class="header-control" id="langToggle" type="button" aria-label="Переключить язык">🌐 RU</button>
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
-                <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </button>
+        <div class="logo">
+            <h1>ilumn</h1>
         </div>
-    </div>
-
-    <section class="updates-section" id="updatesSection">
-        <button class="updates-header" id="updatesHeader" type="button" aria-expanded="false">
-            <span>🔄 Последние обновления</span><span class="updates-arrow">⌄</span>
+        <div class="header-stats" id="totalModsCount">📦 всего модов: 0</div>
+        <button class="theme-toggle" id="themeToggle">
+            <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor"/><line x1="12" y1="1" x2="12" y2="3" stroke="currentColor"/><line x1="12" y1="21" x2="12" y2="23" stroke="currentColor"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor"/><line x1="1" y1="12" x2="3" y2="12" stroke="currentColor"/><line x1="21" y1="12" x2="23" y2="12" stroke="currentColor"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor"/></svg>
         </button>
-        <div class="updates-list" id="updatesList"></div>
-    </section>
-    <div class="featured-section" aria-label="Каталог GTA RP">
-        <div class="featured-copy">
-            <div class="eyebrow"><span class="live-dot"></span> GTA RP MOD HUB</div>
-            <h2>Настрой игру <span>под себя</span></h2>
-            <p>Редуксы, звуки, GUNPAC и карты — подборка модификаций для комфортной игры в GTA 5 RP.</p>
-            <div class="game-tags"><span>GTA 5 RP</span><span>Majestic RP</span><span>Russia Online</span></div>
-        </div><div class="featured-mark" aria-hidden="true"><span>IL</span><i></i><b></b></div>
     </div>
 
-    <div class="search-section" id="searchSection">
+    <div class="search-section">
         <div class="global-search">
             <input type="text" id="globalSearch" placeholder="🔍 Поиск модов по всем категориям..." autocomplete="off">
             <div class="sort-buttons">
@@ -1162,7 +915,6 @@
             <button class="filter-btn" data-filter="sounds">🎧 Звуки</button>
             <button class="filter-btn" data-filter="gunpac">🔫 Оружие</button>
             <button class="filter-btn" data-filter="timemap">⏰ TIME/MAP</button>
-            <button class="filter-btn" data-filter="individual">👤 Индивидуальные</button>
             <button class="filter-btn" data-filter="family">👨‍👩‍👧‍👦 Семьи</button>
         </div>
     </div>
@@ -1175,12 +927,6 @@
             </div>
             <div class="category-sub">sound packs · voice · heavy · sige</div>
             <ul class="item-list" id="soundsList"></ul>
-        </div>
-
-        <div class="category" data-category="individual">
-            <div class="category-title"><span class="category-icon">✳</span> ИНДИВИДУАЛЬНЫЕ</div>
-            <div class="category-sub">редуксы от создателей</div>
-            <ul class="item-list" id="individualList"></ul>
         </div>
 
         <div class="category" data-category="gunpac">
@@ -1244,13 +990,6 @@
     // === ДАННЫЕ ===
     const DEFAULT_DATE = "15.06.2026";
 
-    const individualData = [
-        { id: "hanami-redux", name: "Hanami Redux", downloads: 0, desc: "Индивидуальный редукс Hanami", reviewUrl: "", downloadUrl: "", hasLinks: false, date: "16.06.2026" },
-        { id: "pain-redux", name: "Pain Redux", downloads: 0, desc: "Индивидуальный редукс Pain", reviewUrl: "", downloadUrl: "", hasLinks: false, date: "17.06.2026" },
-        { id: "homixide-redux", name: "HOMIXIDE REDUX", downloads: 0, desc: "Индивидуальный редукс HOMIXIDE", reviewUrl: "", downloadUrl: "", hasLinks: false, date: "17.06.2026" },
-        { id: "skyline-redux", name: "SKYLINE REDUX", downloads: 0, desc: "Индивидуальный редукс SKYLINE", reviewUrl: "", downloadUrl: "", hasLinks: false, date: "17.06.2026" }
-    ];
-
     const soundsData = [
         { id: "spec", name: "spec", downloads: 0, desc: "звуки на спешик", reviewUrl: "https://www.youtube.com/watch?v=3tTK7U3rsjw", downloadUrl: "https://drive.google.com/file/d/1mlR1h_AwbmAFkESyp_IPwPxB8tWrAVZ5/view", hasLinks: true, date: DEFAULT_DATE },
         { id: "heavy-shotgun", name: "heavy shotgun", downloads: 0, desc: "звуки на сайгу", reviewUrl: "", downloadUrl: "", hasLinks: false, date: DEFAULT_DATE },
@@ -1310,27 +1049,9 @@
         }, duration);
     }
 
-    function renderUpdates() {
-        const container = document.getElementById('updatesList');
-        if (!container) return;
-        const latest = [
-            ...individualData,
-            ...soundsData,
-            ...gunpacData,
-            ...timemapData,
-            ...familyBrands.flatMap(brand => [brand.current, ...brand.versions])
-        ].sort((a, b) => {
-            const toTime = value => {
-                const [day, month, year] = value.date.split('.').map(Number);
-                return new Date(year, month - 1, day).getTime() || 0;
-            };
-            return toTime(b) - toTime(a);
-        }).slice(0, 10);
-        container.innerHTML = latest.map(item => `<div class="update-item"><strong>${item.name}</strong><time>${item.date}</time></div>`).join('');
-    }
-
     function updateTotalModsCount() {
-        const total = 28;
+        const total = soundsData.length + gunpacData.length + timemapData.length + 
+            familyBrands.reduce((sum, b) => sum + 1 + b.versions.length, 0);
         document.getElementById('totalModsCount').innerText = `📦 всего модов: ${total}`;
     }
 
@@ -1380,16 +1101,18 @@
     }
 
     function showSkeleton() {
-        const containers = ['soundsList', 'gunpacList', 'individualList', 'timemapList', 'brandsList', 'topReduxList'];
+        const containers = ['soundsList', 'gunpacList', 'timemapList', 'brandsList', 'topReduxList'];
         containers.forEach(id => {
             const container = document.getElementById(id);
-            if (!container) return;
-            container.setAttribute('aria-busy', 'true');
-            container.innerHTML = '<div class="skeleton"><div class="skeleton-row"><div class="skeleton-btn"></div><div class="skeleton-text"></div></div></div>'.repeat(2);
+            if (container && id !== 'topReduxList') {
+                container.innerHTML = '<div class="skeleton"><div class="skeleton-row"><div class="skeleton-btn"></div><div class="skeleton-text"></div></div></div>'.repeat(3);
+            } else if (container && id === 'topReduxList') {
+                container.innerHTML = '<div class="skeleton"><div class="skeleton-row"><div class="skeleton-btn"></div><div class="skeleton-text"></div></div></div>'.repeat(3);
+            }
         });
     }
 
-        function attachEvents() {
+    function attachEvents() {
         document.querySelectorAll('.btn-review.active-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -1515,39 +1238,6 @@
             </li>
         `).join('');
         
-        container.setAttribute('aria-busy', 'false');
-        attachEvents();
-    }
-
-    function renderIndividual() {
-        const container = document.getElementById('individualList');
-        if (!container) return;
-        let filtered = [...individualData];
-        if (globalSearchQuery) {
-            const query = globalSearchQuery.toLowerCase();
-            filtered = filtered.filter(item => item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query));
-        }
-        if (currentSort === 'popular') filtered.sort((a, b) => b.downloads - a.downloads);
-        else filtered.sort((a, b) => a.name.localeCompare(b.name));
-        if (currentFilter !== 'all' && currentFilter !== 'individual') filtered = [];
-        container.setAttribute('aria-busy', 'false');
-        container.innerHTML = filtered.map(item => `
-            <li class="glass-item" id="mod-${item.id}">
-                <div class="item-main-row">
-                    <div class="item-buttons">
-                        <button class="btn-review ${getButtonClass(item.hasLinks)}" data-name="${item.name}" data-url="${item.reviewUrl}" ${!item.hasLinks ? 'disabled' : ''}>🔍 Обзор</button>
-                        <button class="btn-download ${getButtonClass(item.hasLinks)}" data-name="${item.name}" data-url="${item.downloadUrl}" ${!item.hasLinks ? 'disabled' : ''}>⬇️ Скачать</button>
-                        <button class="btn-copy" data-name="${item.name}" data-id="${item.id}">🔗</button>
-                    </div>
-                    <div class="item-info">
-                        <div class="item-name">${item.name}</div>
-                        <div class="item-date">📅 ${item.date}</div>
-                    </div>
-                </div>
-                <div class="item-expand"><div class="expand-content"><div class="expand-desc">${item.desc}</div></div></div>
-            </li>
-        `).join('');
-        container.setAttribute('aria-busy', 'false');
         attachEvents();
     }
 
@@ -1577,7 +1267,6 @@
             return;
         }
         
-        container.setAttribute('aria-busy', 'false');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1628,7 +1317,6 @@
             return;
         }
         
-        container.setAttribute('aria-busy', 'false');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1680,7 +1368,6 @@
             `;
         }).join('');
         
-        container.setAttribute('aria-busy', 'false');
         document.querySelectorAll('.top-review-btn.active-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -1770,14 +1457,12 @@
             </div>
         `).join('');
         
-        container.setAttribute('aria-busy', 'false');
         attachFamilyEvents();
     }
 
     function applyFilters() {
         renderSounds();
         renderGunpac();
-        renderIndividual();
         renderTimemap();
         renderBrands();
         renderTop();
@@ -1825,30 +1510,6 @@
         });
     });
 
-    const updatesHeader = document.getElementById('updatesHeader');
-    const updatesSection = document.getElementById('updatesSection');
-    if (updatesHeader && updatesSection) updatesHeader.addEventListener('click', () => {
-        const open = updatesSection.classList.toggle('open');
-        updatesHeader.setAttribute('aria-expanded', String(open));
-    });
-
-    const soundToggle = document.getElementById('soundToggle');
-    let soundEnabled = true;
-    if (soundToggle) soundToggle.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        soundToggle.innerHTML = soundEnabled ? '🔊 <span>Звук вкл</span>' : '🔇 <span>Звук выкл</span>';
-        showToast(soundEnabled ? '🔊 Звук включён' : '🔇 Звук выключен', 1000);
-    });
-
-    const languageToggle = document.getElementById('langToggle');
-    let english = false;
-    if (languageToggle) languageToggle.addEventListener('click', () => {
-        english = !english;
-        languageToggle.innerHTML = english ? '🌐 EN' : '🌐 RU';
-        document.documentElement.lang = english ? 'en' : 'ru';
-        showToast(english ? 'Language: English' : 'Язык: русский', 1000);
-    });
-
     const familyHeader = document.getElementById('familyHeader');
     const familyContent = document.getElementById('familyContent');
     if (familyHeader && familyContent) {
@@ -1878,12 +1539,10 @@
     setTimeout(() => {
         renderSounds();
         renderGunpac();
-        renderIndividual();
         renderTimemap();
         renderBrands();
         renderTop();
         updateTotalModsCount();
-        renderUpdates();
     }, 300);
 
     document.addEventListener('click', (e) => {
@@ -1893,7 +1552,6 @@
             setTimeout(() => toast.remove(), 300);
         }
     });
-
 </script>
 </body>
 </html>
