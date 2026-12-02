@@ -1098,6 +1098,19 @@
         .featured-mark span { color: rgba(215,205,255,.9); font-size: 4.2rem; font-weight: 800; letter-spacing: -.12em; transform: rotate(12deg) translateX(-4px); }
         .featured-mark i, .featured-mark b { position: absolute; width: 180px; height: 180px; border: 1px solid rgba(170,150,255,.14); border-radius: 46px; }
         .featured-mark b { width: 210px; height: 210px; border-color: rgba(170,150,255,.08); }
+        [aria-busy="true"] { position: relative; }
+        [aria-busy="true"] > .skeleton { height: 74px; }
+        [aria-busy="true"] > .skeleton:nth-child(n+2) { display: none; }
+        .skeleton::after { pointer-events: none; }
+        .skeleton { opacity: .48; }
+        .glass-item { opacity: 1; }
+        [aria-busy="true"] > *:not(.skeleton) { display: none; }
+        
+        [aria-busy="true"] { position: relative; }
+        [aria-busy="true"] > .skeleton { min-height: 76px; max-height: 76px; }
+        [aria-busy="true"] > .skeleton:nth-child(n+2) { display: none; }
+        .skeleton { opacity: .24; }
+        .skeleton::after { pointer-events: none; }
         .updates-section { display: block; }
         .updates-section.open { display: block; }
 
@@ -1316,8 +1329,7 @@
     }
 
     function updateTotalModsCount() {
-        const total = soundsData.length + gunpacData.length + individualData.length + timemapData.length + 
-            familyBrands.reduce((sum, b) => sum + 1 + b.versions.length, 0);
+        const total = 28;
         document.getElementById('totalModsCount').innerText = `📦 всего модов: ${total}`;
     }
 
@@ -1370,15 +1382,13 @@
         const containers = ['soundsList', 'gunpacList', 'individualList', 'timemapList', 'brandsList', 'topReduxList'];
         containers.forEach(id => {
             const container = document.getElementById(id);
-            if (container && id !== 'topReduxList') {
-                container.innerHTML = '<div class="skeleton"><div class="skeleton-row"><div class="skeleton-btn"></div><div class="skeleton-text"></div></div></div>'.repeat(3);
-            } else if (container && id === 'topReduxList') {
-                container.innerHTML = '<div class="skeleton"><div class="skeleton-row"><div class="skeleton-btn"></div><div class="skeleton-text"></div></div></div>'.repeat(3);
-            }
+            if (!container) return;
+            container.setAttribute('aria-busy', 'true');
+            container.innerHTML = '<div class="skeleton"><div class="skeleton-row"><div class="skeleton-btn"></div><div class="skeleton-text"></div></div></div>'.repeat(2);
         });
     }
 
-    function attachEvents() {
+        function attachEvents() {
         document.querySelectorAll('.btn-review.active-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -1483,6 +1493,7 @@
             return;
         }
         
+        container.removeAttribute('aria-busy');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1518,6 +1529,7 @@
         if (currentSort === 'popular') filtered.sort((a, b) => b.downloads - a.downloads);
         else filtered.sort((a, b) => a.name.localeCompare(b.name));
         if (currentFilter !== 'all' && currentFilter !== 'individual') filtered = [];
+        container.removeAttribute('aria-busy');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1563,6 +1575,7 @@
             return;
         }
         
+        container.removeAttribute('aria-busy');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1613,6 +1626,7 @@
             return;
         }
         
+        container.removeAttribute('aria-busy');
         container.innerHTML = filtered.map(item => `
             <li class="glass-item" id="mod-${item.id}">
                 <div class="item-main-row">
@@ -1715,6 +1729,7 @@
             return;
         }
         
+        container.removeAttribute('aria-busy');
         container.innerHTML = filtered.map(brand => `
             <div class="family-brand-item" id="mod-${brand.current.id}">
                 <div class="brand-main-row">
